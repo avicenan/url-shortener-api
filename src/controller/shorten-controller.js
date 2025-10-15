@@ -1,5 +1,4 @@
 import shortenService from "../services/shorten-service.js";
-import path from "path";
 
 const create = async (req, res, next) => {
   try {
@@ -103,6 +102,16 @@ const redirect = async (req, res, next) => {
   }
 };
 
+const frontend = async (req, res, next) => {
+  try {
+    res.sendFile("public/index.html", { root: "." });
+    res.sendFile("public/styles.css", { root: "." });
+    res.sendFile("public/script.js", { root: "." });
+  } catch (e) {
+    next(e);
+  }
+};
+
 export default {
   create,
   get,
@@ -110,4 +119,5 @@ export default {
   destroy,
   stats,
   redirect,
+  frontend,
 };
