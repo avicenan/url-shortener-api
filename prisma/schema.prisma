@@ -1,0 +1,20 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}   
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Url {
+  id            Int         @id @default(autoincrement())
+  shortCode     String      @unique
+  url           String
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @default(now())
+  accessCount   Int         @default(0)
+
+  @@index([shortCode], map: "shortCode")
+
+  @@map("urls")
+}

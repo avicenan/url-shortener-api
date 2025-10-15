@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-link"></i>
+          <h1>URL Shortener</h1>
+        </div>
+        <p class="subtitle">Transform long URLs into short, shareable links</p>
+      </header>
+
+      <main class="main-content">
+        <!-- URL Shortening Form -->
+        <section class="shorten-section">
+          <div class="form-container">
+            <h2>Shorten Your URL</h2>
+            <form id="shortenForm" class="shorten-form">
+              <div class="input-group">
+                <input type="url" id="urlInput" placeholder="Enter your long URL here..." required />
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-compress-alt"></i>
+                  Shorten
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none">
+          <div class="result-card">
+            <h3>Your Shortened URL</h3>
+            <div class="result-content">
+              <div class="url-display">
+                <input type="text" id="shortUrl" readonly />
+                <button id="copyBtn" class="btn btn-secondary">
+                  <i class="fas fa-copy"></i>
+                  Copy
+                </button>
+              </div>
+              <div class="url-info">
+                <p><strong>Original URL:</strong> <span id="originalUrl"></span></p>
+                <p><strong>Created:</strong> <span id="createdAt"></span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- URL Management Section -->
+        <section class="management-section">
+          <h2>Manage Your URLs</h2>
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Enter short code to look up URL..." />
+            <button id="searchBtn" class="btn btn-secondary">
+              <i class="fas fa-search"></i>
+              Look Up
+            </button>
+          </div>
+
+          <div id="urlDetails" class="url-details" style="display: none">
+            <div class="details-card">
+              <h3>URL Details</h3>
+              <div class="details-content">
+                <div class="detail-item">
+                  <label>Short Code:</label>
+                  <span id="detailShortCode"></span>
+                </div>
+                <div class="detail-item">
+                  <label>Original URL:</label>
+                  <span id="detailOriginalUrl"></span>
+                </div>
+                <div class="detail-item">
+                  <label>Created:</label>
+                  <span id="detailCreatedAt"></span>
+                </div>
+                <div class="detail-item">
+                  <label>Last Updated:</label>
+                  <span id="detailUpdatedAt"></span>
+                </div>
+                <div class="detail-item">
+                  <label>Access Count:</label>
+                  <span id="detailAccessCount"></span>
+                </div>
+              </div>
+              <div class="action-buttons">
+                <button id="updateBtn" class="btn btn-warning">
+                  <i class="fas fa-edit"></i>
+                  Update
+                </button>
+                <button id="deleteBtn" class="btn btn-danger">
+                  <i class="fas fa-trash"></i>
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Update URL Modal -->
+        <div id="updateModal" class="modal" style="display: none">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>Update URL</h3>
+              <button id="closeModal" class="close-btn">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="modal-body">
+              <form id="updateForm">
+                <div class="form-group">
+                  <label for="updateUrlInput">New URL:</label>
+                  <input type="url" id="updateUrlInput" placeholder="Enter new URL..." required />
+                </div>
+                <div class="modal-actions">
+                  <button type="button" id="cancelUpdate" class="btn btn-secondary">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Update URL</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Loading Spinner -->
+      <div id="loadingSpinner" class="loading-spinner" style="display: none">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+      </div>
+
+      <!-- Toast Notifications -->
+      <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
